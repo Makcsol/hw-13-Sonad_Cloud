@@ -1,0 +1,25 @@
+name: SonarReview
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main  
+jobs:
+  sonar:
+    name: RunnerSonar
+    runs-on: ubuntu-latest
+    steps:
+    - name: Setting first checkout
+      uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      with:
+        fetch-depth: 0 
+    - name: SonarScanner
+      uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16
+      env:
+        SONAR_TOKEN:  ${{ secrets.SONAR_TOKEN }}
+    
+        
+    
+  
+    
+      
